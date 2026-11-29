@@ -1,0 +1,59 @@
+/* Logic:
+
+1. Initialize an empty vector `result` to store all valid time combinations.
+
+2. Run a loop for hours from `0` to `11`, since a binary watch supports 12 hours.
+
+3. Inside it, run another loop for minutes from `0` to `59`.
+
+4. Use `__builtin_popcount(HH)` to count the number of set bits (1s) in the hour.
+
+5. Use `__builtin_popcount(MM)` to count the number of set bits (1s) in the minute.
+
+6. Add both counts and check whether their sum equals `turnedOn`.
+
+7. If the condition is true:
+
+- Convert the hour into a string.
+- Convert the minute into a string.
+- Add a leading zero if minutes are less than 10.
+- Combine hour and minute in `HH:MM` format.
+- Store the time in the result vector.
+
+8. Finally, return the `result` vector containing all valid times.
+*/
+
+class Solution {
+public:
+    vector<string> readBinaryWatch(int turnedOn) {
+
+        // Stores all valid time combinations
+        vector<string> result;
+
+        // Iterate through all possible hours (0 to 11)
+        for (int HH = 0; HH < 12; HH++) {
+
+            // Iterate through all possible minutes (0 to 59)
+            for (int MM = 0; MM < 60; MM++) {
+
+                // Count the number of set bits (1s) in hours and minutes
+                // Total number of set bits must equal turnedOn
+                if (__builtin_popcount(HH) + __builtin_popcount(MM) ==
+                    turnedOn) {
+
+                    // Convert hour into string
+                    string hour = to_string(HH);
+
+                    // Add leading zero if minutes are less than 10
+                    string minute = (MM < 10 ? "0" : "") + to_string(MM);
+
+                    // Combine hour and minute and store in result
+                    result.push_back(hour + ":" + minute);
+                }
+            }
+        }
+
+        // Return all valid time combinations
+        return result;
+    }
+};
