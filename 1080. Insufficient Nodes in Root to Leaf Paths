@@ -1,0 +1,76 @@
+/* Logic:
+
+1. Use DFS (Postorder Traversal) to process the binary tree.
+
+2. If the current node is `NULL`, return `NULL`.
+
+3. Check whether the current node is an original leaf (both left and right children are NULL).
+
+- If it is a leaf, compare its value with the remaining `limit`.
+- If `root->val < limit`, the complete root-to-leaf path is insufficient, so return `NULL`.
+- Otherwise, keep the leaf and return `root`.
+
+4. For an internal node, subtract its value from `limit` to calculate the remaining sum required.
+
+5. Recursively process the left and right subtrees and update their child pointers.
+
+6. After recursion, if both left and right children become NULL, delete the current node by returning `NULL`.
+
+7. Otherwise, return the current node.
+
+8. Finally, return the updated root.
+
+Complexity Analysis:
+
+- Time Complexity: `O(N)` — Every node is visited once.
+- Space Complexity: `O(H)` — Recursion stack, where H is the height of the tree.
+
+Key concept: Check original leaves before recursive deletion. 
+This prevents incorrectly keeping nodes that become leaves after their children are deleted.
+*/
+
+class Solution {
+private:
+    TreeNode* solve(TreeNode* root, int limit) {
+
+        // Base case: If node is NULL, return NULL
+        if (root == NULL)
+            return NULL;
+
+        // Check if the current node is an original leaf
+        if (root->left == NULL && root->right == NULL) {
+            // If the root-to-leaf path sum is less than limit,
+            // this leaf is insufficient, so delete it
+            if (root->val < limit)
+                return NULL;
+
+            // Otherwise, this leaf is sufficient
+            return root;
+        }
+
+        // Subtract current node's value from the remaining limit
+        limit -= root->val;
+
+        // Recursively process the left subtree
+        root->left = solve(root->left, limit);
+
+        // Recursively process the right subtree
+        root->right = solve(root->right, limit);
+
+        // If both children are deleted, this node becomes a leaf.
+        // Since it was not an original leaf, no valid original
+        // root-to-leaf path passed through it. So delete it too.
+        if (root->left == NULL && root->right == NULL)
+            return NULL;
+
+        // Otherwise, keep the current node
+        return root;
+    }
+
+public:
+    TreeNode* sufficientSubset(TreeNode* root, int limit) {
+
+        // Start DFS from the root
+        return solve(root, limit);
+    }
+};
