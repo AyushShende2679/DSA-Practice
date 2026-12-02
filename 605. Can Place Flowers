@@ -1,0 +1,32 @@
+/* Logic:
+
+1. **If the current spot has a flower (`1`):** Skip the immediate next spot (jump ahead by 2), because you can't plant next to an existing flower.
+2. **If the current spot is empty (`0`):** Check if you are at the very end of the array OR if the next spot is also empty.
+* **If yes:** Plant a flower here, reduce $n$ by 1, and jump ahead by 2 to skip the adjacent spot.
+* **If no (meaning the next spot has a flower):** Do nothing and step forward by 1 to reach that flower, which will then trigger rule #1 on the next turn.
+
+
+3. **Final check:** If $n$ reaches `0`, return `true`; otherwise, return `false`.
+
+*(Because you always jump ahead by 2 spots whenever you see or plant a flower,
+the spot immediately to your left is guaranteed to be empty—so you never have to look backward.)*
+
+*/
+
+class Solution {
+public:
+    bool canPlaceFlowers(vector<int>& flowerbed, int n) {
+        // Loop until we run out of spots or plant all 'n' flowers
+        for (int i = 0; i < flowerbed.size() && n > 0; i++) {
+            if (flowerbed[i] == 1) {
+                i++; // Flower here: jump to i + 2 (skipping adjacent spot)
+            } else if (i == flowerbed.size() - 1 || flowerbed[i + 1] == 0) {
+                n--; // Empty & right side clear: plant here
+                i++; // Jump to i + 2 (skipping adjacent spot)
+            }
+            // Otherwise (current is 0, next is 1): loop's i++ moves to next
+            // flower
+        }
+        return n == 0; // True if all flowers were planted
+    }
+};
