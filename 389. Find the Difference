@@ -1,0 +1,56 @@
+/* Logic:
+
+Idea: Use XOR to find the extra character.
+
+1. Initialize `ans = 0`.
+2. Traverse string `s` and XOR every character with `ans`.
+3. Traverse string `t` and XOR every character with `ans`.
+4. Since identical characters cancel each other (`a ^ a = 0`), all common characters disappear.
+5. Only the extra character remains.
+6. Return `ans`.
+
+Example:
+
+text
+
+```text
+s = "abcd"
+t = "abcde"
+
+XOR all characters:
+
+a ^ b ^ c ^ d ^ a ^ b ^ c ^ d ^ e
+
+Common characters cancel out.
+
+Answer = 'e'
+```
+
+Complexity:
+
+- Time: O(n)
+- Space: O(1)
+*/
+
+class Solution {
+public:
+    char findTheDifference(string s, string t) {
+
+        // Initialize ans with 0
+        char ans = 0;
+
+        // XOR all characters of string s
+        for (int i = 0; i < s.size(); i++) {
+            ans ^= s[i];
+        }
+
+        // XOR all characters of string t
+        for (int i = 0; i < t.size(); i++) {
+            ans ^= t[i];
+        }
+
+        // Matching characters cancel each other.
+        // Only the extra character remains.
+        return ans;
+    }
+};
