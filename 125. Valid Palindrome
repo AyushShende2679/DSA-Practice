@@ -1,0 +1,52 @@
+/* Logic:
+
+1. Initialize two pointers: `i = 0` (start) and `j = n-1` (end).
+2. Run a loop while `i < j`.
+3. If the left character is not alphanumeric, increment `i` and skip it.
+4. If the right character is not alphanumeric, decrement `j` and skip it.
+5. Convert both characters to lowercase and compare them.
+6. If both characters are different, return `false`.
+7. If they match, move both pointers towards the center (`i++`, `j--`).
+8. If the loop completes without finding a mismatch, return `true`.
+
+Key concept: Two Pointers + Character Handling.
+
+Complexity: O(n) time and O(1) extra space.
+*/
+
+class Solution {
+public:
+    bool isPalindrome(string s) {
+
+        // Initialize two pointers
+        int i = 0, j = s.size() - 1;
+
+        // Continue until both pointers meet
+        while (i < j) {
+
+            // Skip special characters and spaces from left
+            if (!isalnum(s[i])) {
+                i++;
+                continue;
+            }
+
+            // Skip special characters and spaces from right
+            if (!isalnum(s[j])) {
+                j--;
+                continue;
+            }
+
+            // Compare characters ignoring uppercase/lowercase
+            if (tolower(s[i]) != tolower(s[j])) {
+                return false;
+            }
+
+            // Move both pointers towards the center
+            i++;
+            j--;
+        }
+
+        // If all characters match, it is a palindrome
+        return true;
+    }
+};
