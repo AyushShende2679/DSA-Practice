@@ -1,0 +1,62 @@
+/* Logic:
+
+1. First, check whether the number is negative. If it is negative, return `false` because negative numbers are not palindromes.
+
+2. Store the original number in a temporary variable `temp` so that we can compare it later.
+
+3. Initialize `rev = 0` to store the reversed number.
+
+4. Run a `while` loop until `x` becomes 0.
+
+5. Inside the loop:
+
+- Extract the last digit using `x % 10`.
+- Add that digit to the reversed number using `rev = rev * 10 + digit`.
+- Remove the last digit using `x = x / 10`.
+
+6. Once the loop finishes, compare the original number (`temp`) with the reversed number (`rev`).
+
+7. If both are equal, return `true` (Palindrome); otherwise, return `false`.
+
+Example: `x = 121`
+
+- Original number = 121
+- Reversed number = 121
+- Both are equal.
+
+Output: `true`
+*/
+
+
+class Solution {
+public:
+    bool isPalindrome(int x) {
+
+        // Negative numbers cannot be palindromes
+        if (x < 0)
+            return false;
+
+        // Store the original number for comparison
+        int temp = x;
+
+        // Variable to store the reversed number
+        long long rev = 0;
+
+        // Reverse the number until x becomes 0
+        while (x != 0) {
+
+            // Extract the last digit of x
+            int digit = x % 10;
+
+            // Add the extracted digit to the reversed number
+            rev = rev * 10 + digit;
+
+            // Remove the last digit from x
+            x = x / 10;
+        }
+
+        // If original and reversed numbers are equal,
+        // the number is a palindrome
+        return temp == rev;
+    }
+};
