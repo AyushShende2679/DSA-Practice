@@ -1,0 +1,50 @@
+/* Logic:
+
+1. First, find the maximum number of candies present among all kids using `max_element()`.
+
+2. Create a boolean vector to store the result for each kid.
+
+3. Iterate through the candies array and pick each kid's current candies.
+
+4. Add `extraCandies` to the current kid's candies.
+
+5. If the updated candies are greater than or equal to the maximum candies, store `true`; otherwise, store `false`.
+
+6. Finally, return the result vector containing `true` or `false` for every kid.
+
+Approach: Array + Greedy
+
+Time Complexity: O(n)
+Space Complexity: O(n) including the result vector.
+*/
+
+class Solution {
+public:
+    vector<bool> kidsWithCandies(vector<int>& candies, int extraCandies) {
+
+        // Get the total number of kids
+        int n = candies.size();
+
+        // Find the maximum number of candies any kid currently has
+        int maxElement = *max_element(candies.begin(), candies.end());
+
+        // Vector to store the result for each kid
+        vector<bool> res;
+
+        // Iterate through each kid's candies
+        for (int i : candies) {
+
+            // Calculate candies after giving extraCandies
+            int greater = i + extraCandies;
+
+            // Check if this kid can have the greatest number of candies
+            if (greater >= maxElement)
+                res.push_back(true);
+            else
+                res.push_back(false);
+        }
+
+        // Return the result vector
+        return res;
+    }
+};
