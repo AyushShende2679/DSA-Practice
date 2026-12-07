@@ -1,0 +1,92 @@
+/* Logic:
+
+1. We need to find the largest integer whose square is less than or equal to x.
+
+2. Apply Binary Search with `low = 1` and `high = x`.
+
+3. Calculate the middle element: `mid = low + (high - low) / 2`.
+
+4. Calculate `mid * mid` using `long long` to avoid integer overflow.
+
+5. If `mid * mid <= x`:
+
+- Store `mid` as a possible answer.
+- Search in the right half (`low = mid + 1`) to find a larger answer.
+
+6. If `mid * mid > x`:
+
+- Search in the left half (`high = mid - 1`) because `mid` is too large.
+
+7. Repeat until `low > high`.
+
+8. Return `ans`, which contains the floor value of the square root.
+
+Complexity:
+
+- Time: O(log x)
+- Space: O(1)
+
+Key concept: Whenever we find a valid answer, we store it and move right to search for a potentially larger answer.
+*/
+
+class Solution {
+public:
+    int mySqrt(int x) {
+
+        // Stores the maximum possible integer square root
+        int ans = 0;
+
+        // Initialize the binary search range
+        int low = 1, high = x;
+
+        // Continue searching while the range is valid
+        while (low <= high) {
+
+            // Calculate the middle element safely
+            long long mid = low + (high - low) / 2;
+
+            // Calculate square of mid using long long
+            // to avoid integer overflow
+            long long val = mid * mid;
+
+            // If mid * mid is less than or equal to x,
+            // mid can be a possible answer
+            if (val <= x) {
+
+                // Store the possible answer
+                ans = mid;
+
+                // Search for a larger possible square root
+                low = mid + 1;
+
+            } else {
+
+                // mid is too large, search in the left half
+                high = mid - 1;
+            }
+        }
+
+        // Return the floor value of square root
+        return ans;
+    }
+};
+
+
+/* 
+Brute force: 
+
+class Solution {
+public:
+    int mySqrt(int x) {
+        int ans = -1;
+
+        for (int i = 1; i <= x; i++) {
+            if (i * i <= x) {
+                ans = i;
+            } else
+                break;
+        }
+        return ans;
+    }
+};
+*/
