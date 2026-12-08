@@ -1,0 +1,60 @@
+/* Logic:
+
+1. Initialize two pointers: `i = 0` and `j = n-1`.
+2. Compare characters at both pointers.
+3. If both characters are equal, move `i++` and `j--`.
+4. If characters are not equal, we get two choices:
+   - Skip the left character (`i+1`) and check whether the remaining substring is a palindrome.
+   - Skip the right character (`j-1`) and check whether the remaining substring is a palindrome.
+5. If either substring is a palindrome, return `true`.
+6. If no mismatch is found, return `true` because the string is already a palindrome.
+
+Core concept: Use two pointers and allow at most one character deletion.
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+*/
+
+class Solution {
+private:
+    // Checks whether the substring from index i to j is a palindrome
+    bool isPalindrome(string s, int i, int j) {
+        while (i < j) {
+            // If characters match, move both pointers inward
+            if (s[i] == s[j]) {
+                i++;
+                j--;
+            }
+            // If characters don't match, it is not a palindrome
+            else {
+                return false;
+            }
+        }
+
+        // All characters matched, so it is a palindrome
+        return true;
+    }
+
+public:
+    bool validPalindrome(string s) {
+        // Initialize two pointers at the beginning and end
+        int i = 0, j = s.size() - 1;
+
+        while (i < j) {
+            // If characters match, move both pointers inward
+            if (s[i] == s[j]) {
+                i++;
+                j--;
+            } else {
+                // Mismatch found: we can delete at most one character
+                // Option 1: Skip the left character
+                // Option 2: Skip the right character
+                // If either remaining substring is a palindrome, return true
+                return isPalindrome(s, i + 1, j) || isPalindrome(s, i, j - 1);
+            }
+        }
+
+        // No mismatch found, so the string is already a palindrome
+        return true;
+    }
+};
