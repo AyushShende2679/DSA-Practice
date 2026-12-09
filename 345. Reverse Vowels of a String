@@ -1,0 +1,117 @@
+/* Logic:
+
+We use the Two Pointer Approach to reverse only the vowels in the given string.
+
+1. Initialize two pointers:
+
+- `i = 0` pointing to the beginning of the string.
+- `j = n - 1` pointing to the end of the string.
+
+2. Run a loop until `i < j`.
+
+3. Check the character at the left pointer:
+
+- If it is not a vowel, increment `i`.
+
+4. Check the character at the right pointer:
+
+- If it is not a vowel, decrement `j`.
+
+5. If both characters are vowels:
+
+- Swap `s[i]` and `s[j]`.
+- Increment `i` and decrement `j`.
+
+6. Repeat until both pointers meet or cross.
+
+7. Return the modified string.
+
+### Complexity Analysis
+
+- Time Complexity: O(n) – Both pointers traverse the string at most once.
+- Space Complexity: O(1) – Reversal is performed in-place without using extra space.
+
+Approach: Two Pointers.
+*/
+
+class Solution {
+private:
+    // Function to check whether a character is a vowel
+    bool isVowel(char& c) {
+        // Convert to lowercase to handle both uppercase and lowercase vowels
+        if (tolower(c) == 'a' || tolower(c) == 'e' || tolower(c) == 'i' ||
+            tolower(c) == 'o' || tolower(c) == 'u')
+            return true;
+
+        return false;
+    }
+
+public:
+    string reverseVowels(string s) {
+        // Initialize two pointers at the beginning and end of the string
+        int i = 0, j = s.size() - 1;
+
+        // Continue until the two pointers meet
+        while (i < j) {
+
+            // If the left character is not a vowel, move left pointer forward
+            if (!isVowel(s[i])) {
+                i++;
+            }
+
+            // If the right character is not a vowel, move right pointer
+            // backward
+            else if (!isVowel(s[j])) {
+                j--;
+            }
+
+            // If both characters are vowels, swap them
+            else {
+                swap(s[i], s[j]);
+
+                // Move both pointers towards the center
+                i++;
+                j--;
+            }
+        }
+
+        // Return the string with vowels reversed
+        return s;
+    }
+};
+
+
+/*
+class Solution {
+public:
+    string reverseVowels(string s) {
+        int i = 0, j = s.size() - 1;
+
+        while (i < j) {
+            while (i < j && 
+                tolower(s[i]) != 'a' &&
+                tolower(s[i]) != 'e' &&
+                tolower(s[i]) != 'i' &&
+                tolower(s[i]) != 'o' &&
+                tolower(s[i]) != 'u') {
+                i++;
+            }
+
+            while (i < j &&
+                tolower(s[j]) != 'a' &&
+                tolower(s[j]) != 'e' &&
+                tolower(s[j]) != 'i' &&
+                tolower(s[j]) != 'o' &&
+                tolower(s[j]) != 'u') {
+                j--;
+            }
+
+            swap(s[i], s[j]);
+            i++;
+            j--;
+        }
+
+        return s;
+    }
+};
+*/
