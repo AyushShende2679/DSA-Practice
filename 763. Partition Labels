@@ -1,0 +1,79 @@
+/* Logic:
+
+1. Create an array `mp` of size 26 to store the last occurrence index of every character in the string.
+
+2. Traverse the string once and update the last occurrence of each character using `mp[s[i] - 'a'] = i`.
+
+3. Initialize two variables:
+
+- `start = 0` → Starting index of the current partition.
+- `end = 0` → Ending index of the current partition.
+
+4. Traverse the string again:
+
+- Find the last occurrence of the current character.
+- Update `end = max(end, mp[s[i] - 'a'])` to extend the current partition boundary.
+- This ensures that all occurrences of every character remain within the same partition.
+
+5. When `i == end`, it means we have reached the last occurrence of every character in the current partition.
+
+- Calculate partition size: `end - start + 1`.
+- Add it to the result.
+- Update `start = end + 1` to begin the next partition.
+
+6. Return the result containing the sizes of all partitions.
+
+Complexity Analysis:
+
+- Time Complexity: O(n) – Two traversals of the string.
+- Space Complexity: O(1) – Fixed-size array of 26 characters (excluding output space).
+*/
+
+
+class Solution {
+public:
+    vector<int> partitionLabels(string s) {
+        int n = s.length();
+
+        vector<int> res;
+
+        // Store the last occurrence index of each character
+        // Initially, all positions are -1
+        vector<int> mp(26, -1);
+
+        // Step 1: Find the last occurrence of every character
+        for (int i = 0; i < n; i++) {
+            int idx = s[i] - 'a';
+
+            // Update the last occurrence of this character
+            mp[idx] = i;
+        }
+
+        // start = starting index of current partition
+        // end = farthest index we must reach for current partition
+        int start = 0;
+        int end = 0;
+
+        // Step 2: Traverse the string to create partitions
+        for (int i = 0; i < n; i++) {
+
+            // Extend the current partition boundary
+            // to include the last occurrence of the current character
+            end = max(end, mp[s[i] - 'a']);
+
+            // If current index reaches the partition boundary,
+            // all characters in this partition are completely covered
+            if (i == end) {
+
+                // Calculate and store the partition size
+                res.push_back(end - start + 1);
+
+                // Start the next partition from the next index
+                start = end + 1;
+            }
+        }
+
+        // Return sizes of all partitions
+        return res;
+    }
+};
