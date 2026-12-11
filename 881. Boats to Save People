@@ -1,0 +1,55 @@
+/* Logic:
+
+1. First, sort the people array in ascending order so that the lightest person is at the beginning and the heaviest person is at the end.
+
+2. Initialize two pointers:
+
+- i = 0 → Points to the lightest person.
+- j = n - 1 → Points to the heaviest person.
+
+3. Check whether the lightest and heaviest persons can fit in the same boat (people[i] + people[j] <= limit).
+
+4. If their combined weight is within the limit, both can share a boat, so increment i.
+
+5. If their combined weight exceeds the limit, the heaviest person must go alone.
+
+6. In both cases, increment the boat count and decrement j because the heaviest person has been assigned a boat.
+
+7. Repeat until i > j, then return the total number of boats.
+
+Key Greedy Idea: Always consider the heaviest person first. Try to pair them with the lightest person to minimize the number of boats.
+*/
+
+class Solution {
+public:
+    int numRescueBoats(vector<int>& people, int limit) {
+        int n = people.size();
+
+        // Two pointers: i points to the lightest person
+        // j points to the heaviest person
+        int i = 0, j = n - 1;
+
+        int boat = 0;
+
+        // Sort people in ascending order of weight
+        sort(people.begin(), people.end());
+
+        // Continue until all people are assigned a boat
+        while (i <= j) {
+
+            // Check if the lightest and heaviest persons
+            // can fit together in one boat
+            if (people[i] + people[j] <= limit)
+                i++; // Both can share a boat, so move light pointer
+
+            // A boat is used for the heaviest person
+            boat++;
+
+            // Move the heavy pointer to the next person
+            j--;
+        }
+
+        // Return the minimum number of boats required
+        return boat;
+    }
+};
