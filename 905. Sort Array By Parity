@@ -1,0 +1,95 @@
+/* Logic:
+
+1. Initialize two pointers i = 0 and j = 0.
+2. Use i to traverse the entire array.
+3. Check whether nums[i] is even (nums[i] % 2 == 0).
+4. If it is even, swap nums[i] with nums[j] to move the even number towards the beginning.
+5. Increment j because the next even number should be placed at the next position.
+6. Increment i to check the next element.
+7. Continue until i reaches the end of the array.
+8. Return the modified array.
+
+Key idea: All even numbers are moved to the left side, while odd numbers automatically remain on the right side.
+
+Complexity:
+
+- Time: O(n)
+- Space: O(1)
+*/
+
+class Solution {
+public:
+    vector<int> sortArrayByParity(vector<int>& nums) {
+        int n = nums.size();
+
+        int i = 0, j = 0;
+        // i: Traverses the array
+        // j: Tracks the position where the next even number should be placed
+
+        while (i < n) {
+            // Check if the current element is even
+            if (nums[i] % 2 == 0) {
+
+                // Move the even element to the front
+                swap(nums[i], nums[j]);
+
+                // Move j to the next position for an even element
+                j++;
+            }
+
+            // Move to the next element
+            i++;
+        }
+
+        // Return the modified array with even numbers first
+        return nums;
+    }
+};
+
+/*
+class Solution {
+private:
+    // Custom comparator to place even numbers before odd numbers
+    static bool comparator(int& a, int& b) {
+
+        // Even numbers have remainder 0 and odd numbers have remainder 1
+        // So, even numbers will come before odd numbers
+        return a % 2 < b % 2;
+    }
+
+public:
+    vector<int> sortArrayByParity(vector<int>& nums) {
+
+        // Sort the array using the custom comparator
+        sort(nums.begin(), nums.end(), comparator);
+
+        // Return the modified array
+        return nums;
+    }
+};
+*/
+
+/* 
+// brute force:
+class Solution {
+public:
+    vector<int> sortArrayByParity(vector<int>& nums) {
+        int n = nums.size();
+        vector<int> res(n);
+        int i = 0, j = n - 1;
+        int idx = 0;
+
+        while (idx <n) {
+            if (nums[idx] % 2 == 0) {
+                res[i] = nums[idx];
+                i++;
+            } else {
+                res[j] = nums[idx];
+                j--;
+            }
+            idx++;
+        }
+        return res;
+    }
+};
+*/
