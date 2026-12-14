@@ -1,0 +1,65 @@
+/* Logic:
+
+1. Create two unordered maps mp1 and mp2 to store the elements of both arrays. Maps automatically maintain one entry per distinct key.
+
+2. Traverse nums1 and store its elements in mp1.
+
+3. Traverse nums2 and store its elements in mp2.
+
+4. Create two result vectors res1 and res2.
+
+5. Traverse mp1 and check whether each element exists in mp2.
+
+- If it does not exist, add it to res1.
+
+6. Traverse mp2 and check whether each element exists in mp1.
+
+- If it does not exist, add it to res2.
+
+7. Return {res1, res2} as the final answer.
+
+Core concept: Use two maps and check which distinct elements are missing from the opposite map.
+
+Time Complexity: O(N + M) average.
+
+Space Complexity: O(N + M).
+*/
+
+class Solution {
+public:
+    vector<vector<int>> findDifference(vector<int>& nums1, vector<int>& nums2) {
+
+        // Create two maps to store elements and their frequencies
+        unordered_map<int, int> mp1, mp2;
+
+        // Store all elements of nums1 in mp1
+        for (int i : nums1)
+            mp1[i]++;
+
+        // Store all elements of nums2 in mp2
+        for (int i : nums2)
+            mp2[i]++;
+
+        // Create two vectors to store the answers
+        vector<int> res1, res2;
+
+        // Find elements present in nums1 but NOT in nums2
+        for (auto i : mp1) {
+
+            // Check if the current element does not exist in mp2
+            if (mp2.find(i.first) == mp2.end())
+                res1.push_back(i.first); // Add element to first result
+        }
+
+        // Find elements present in nums2 but NOT in nums1
+        for (auto i : mp2) {
+
+            // Check if the current element does not exist in mp1
+            if (mp1.find(i.first) == mp1.end())
+                res2.push_back(i.first); // Add element to second result
+        }
+
+        // Return both result vectors as a 2D vector
+        return {res1, res2};
+    }
+};
