@@ -1,0 +1,40 @@
+/* Logic:
+
+1. First, find the size of the given heights array.
+2. Create a copy of the original array because we need to preserve its original order.
+3. Sort the copied array in ascending order to get the expected order of students' heights.
+4. Compare the original array with the sorted array element by element.
+5. If the heights at the same index are different, increment the counter because that student is standing in the wrong position.
+6. Finally, return the counter, which represents the total number of students standing in the wrong positions.
+  
+ Complexity Analysis:
+  - Time Complexity: O(n log n) – Due to sorting.
+  - Space Complexity: O(n) – For the extra expected vector.
+*/
+
+class Solution {
+public:
+    int heightChecker(vector<int>& heights) {
+        int n = heights.size();
+
+        // Create a copy of the original heights array
+        vector<int> expected = heights;
+
+        // Sort the copy to get the expected order of heights
+        sort(expected.begin(), expected.end());
+
+        int count = 0;
+
+        // Compare original and sorted arrays element by element
+        for (int i = 0; i < n; i++) {
+
+            // If heights at the same index are different,
+            // the student is standing in the wrong position
+            if (heights[i] != expected[i])
+                count++;
+        }
+
+        // Return the total number of students in the wrong positions
+        return count;
+    }
+};
