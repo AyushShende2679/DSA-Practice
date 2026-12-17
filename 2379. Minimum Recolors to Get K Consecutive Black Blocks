@@ -1,0 +1,64 @@
+/* Logic :
+
+1. Initialize two pointers i and j to maintain a sliding window of size k.
+2. Maintain a variable W to count the number of white blocks ('W') in the current window.
+3. Traverse the string using the right pointer i.
+4. If the current character is 'W', increment the white block count.
+5. Whenever the window size becomes equal to k:
+   - Update the minimum operations using min(operation, W).
+   - Remove the contribution of the leftmost element from the window. If it is 'W', decrement W.
+   - Move the left pointer j forward.
+6. Continue until all possible windows of size k are checked.
+7. Return operation, which represents the minimum number of white blocks that need to be recolored black.
+
+Key observation: For every window of size k, the number of white blocks represents 
+the operations required to make all k blocks black. We choose the window with the minimum white blocks.
+
+- Time Complexity: O(n)
+- Space Complexity: O(1)
+*/
+
+class Solution {
+public:
+    int minimumRecolors(string blocks, int k) {
+        int n = blocks.size();
+
+        // Initialize two pointers for the sliding window
+        int i = 0, j = 0;
+
+        // Count of white blocks in the current window
+        int W = 0;
+
+        // Stores the minimum recoloring operations required
+        int operation = INT_MAX;
+
+        while (i < n) {
+
+            // If the current block is white, increment the count
+            if (blocks[i] == 'W')
+                W++;
+
+            // If the window size becomes equal to k
+            if (i - j + 1 == k) {
+
+                // Update the minimum number of recoloring operations
+                operation = min(operation, W);
+
+                // Remove the leftmost element from the current window
+                // Decrement white count if the removed block is white
+                if (blocks[j] == 'W') {
+                    W--;
+                }
+
+                // Move the left pointer to slide the window
+                j++;
+            }
+
+            // Expand the window by moving the right pointer
+            i++;
+        }
+
+        // Return the minimum number of recoloring operations
+        return operation;
+    }
+};
