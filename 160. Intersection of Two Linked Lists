@@ -1,0 +1,170 @@
+/* Logic:
+
+1. Take two pointers, temp1 and temp2, pointing to the heads of List A and List B, respectively.
+
+2. Traverse both linked lists simultaneously, moving each pointer one step forward.
+
+3. If temp1 reaches NULL, redirect it to the head of List B.
+
+4. If temp2 reaches NULL, redirect it to the head of List A.
+
+5. Both pointers will travel the same total distance (A + B and B + A).
+
+6. If an intersection exists, both pointers will eventually meet at the intersection node.
+
+7. If no intersection exists, both pointers will eventually become NULL at the same time.
+
+8. Return either pointer when both pointers become equal.
+
+Time Complexity: O(m+n)
+Space Complexity: O(1)
+*/
+
+class Solution {
+public:
+    ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {
+
+        // Initialize two pointers at the heads of both lists
+        ListNode* temp1 = headA;
+        ListNode* temp2 = headB;
+
+        // Continue until both pointers meet
+        while (temp1 != temp2) {
+
+            // If temp1 reaches the end of List A,
+            // redirect it to the head of List B
+            if (temp1 == NULL)
+                temp1 = headB;
+            else
+                temp1 = temp1->next;
+
+            // If temp2 reaches the end of List B,
+            // redirect it to the head of List A
+            if (temp2 == NULL)
+                temp2 = headA;
+            else
+                temp2 = temp2->next;
+        }
+
+        // If intersection exists, return the intersection node.
+        // If no intersection exists, both pointers will be NULL.
+        return temp1;
+    }
+};
+
+/* Logic: Intersection of Two Linked Lists
+
+1. Initialize two pointers, temp1 and temp2, at the heads of the two linked lists.
+
+2. Traverse the first linked list and calculate its length (headA_Size).
+
+3. Traverse the second linked list and calculate its length (headB_Size).
+
+4. Calculate the difference between the lengths of both linked lists.
+
+5. Reset both pointers to their respective head nodes.
+
+6. Move the pointer of the longer linked list ahead by the calculated difference. This ensures both pointers have an equal number of nodes remaining.
+
+7. Traverse both linked lists simultaneously, moving each pointer one node at a time.
+
+8. Compare the node addresses (temp1 == temp2), not their values.
+
+- If both pointers point to the same node, return that node.
+- Otherwise, continue traversing.
+
+9. If both pointers reach NULL without finding a common node, return NULL.
+
+Complexity Analysis
+
+- Time Complexity: O(N + M)
+- Space Complexity: O(1)
+
+Core intuition: Align both linked lists by length so that both pointers reach the intersection node at the same time,
+if an intersection exists.
+
+
+class Solution {
+public:
+    ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {
+
+        // Initialize two pointers to traverse both linked lists
+        ListNode* temp1 = headA;
+        ListNode* temp2 = headB;
+
+        // Variables to store the lengths of both linked lists
+        int headA_Size = 0, headB_Size = 0;
+
+        // Calculate the length of Linked List A
+        while (temp1 != NULL) {
+            headA_Size++;
+            temp1 = temp1->next;
+        }
+
+        // Calculate the length of Linked List B
+        while (temp2 != NULL) {
+            headB_Size++;
+            temp2 = temp2->next;
+        }
+
+        // Calculate the difference between the two list lengths
+        int diff = abs(headA_Size - headB_Size);
+
+        // Reset both pointers to their respective head nodes
+        temp1 = headA;
+        temp2 = headB;
+
+        // Move the pointer of the longer linked list ahead
+        // so that both pointers have an equal number of nodes remaining
+        while (diff) {
+
+            if (headA_Size > headB_Size) {
+                temp1 = temp1->next;
+            } else {
+                temp2 = temp2->next;
+            }
+
+            diff--;
+        }
+
+        // Traverse both linked lists simultaneously
+        // Since both pointers are equally far from the end,
+        // they will meet at the intersection node if one exists
+        while (temp1 != NULL && temp2 != NULL) {
+
+            // Compare node addresses, not node values
+            // Same address means both pointers refer to the same node
+            if (temp1 == temp2)
+                return temp1;
+
+            // Move both pointers one step forward
+            temp1 = temp1->next;
+            temp2 = temp2->next;
+        }
+
+        // If no common node is found, return NULL
+        return NULL;
+    }
+};
+
+*/
+/*class Solution {
+public:
+    ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {
+        unordered_map<ListNode*, int> mp;
+        ListNode* temp = headA;
+
+        while (temp != NULL) {
+            mp[temp] = 1;
+            temp = temp->next;
+        }
+        temp = headB;
+        while (temp != NULL) {
+            if (mp.find(temp) != mp.end())
+                return temp;
+            temp = temp->next;
+        }
+        return NULL;
+    }
+};
+*/
