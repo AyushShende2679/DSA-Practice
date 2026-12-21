@@ -1,0 +1,103 @@
+/* Logic (One-Pass Two-Pointer Approach)
+
+1. Initialize three pointers: first, second, and temp at NULL, NULL, and head, respectively.
+
+2. Traverse the linked list using temp.
+
+3. If second is not NULL, move it one step forward along with temp.
+
+4. Decrement k during every iteration to find the k-th node from the beginning.
+
+5. When k becomes 0:
+
+- Store the current node in first (k-th node from the beginning).
+- Initialize second at head.
+
+6. Continue traversing until temp reaches NULL. Meanwhile, second moves forward and eventually reaches the k-th node from the end.
+
+7. Swap the values of first and second.
+
+8. Return the modified linked list.
+
+Key Idea: Once the first pointer is found, the second pointer starts from the head and moves along with the traversal pointer.
+This helps us find the k-th node from the end in the same traversal.
+
+Complexity:
+- Time: O(n)
+- Space: O(1)
+*/
+
+class Solution {
+public:
+    ListNode* swapNodes(ListNode* head, int k) {
+
+        // Initialize two pointers
+        ListNode* first = NULL;
+        ListNode* second = NULL;
+
+        // Temporary pointer to traverse the linked list
+        ListNode* temp = head;
+
+        while (temp != NULL) {
+
+            // Move second pointer whenever it is initialized
+            if (second != NULL)
+                second = second->next;
+
+            // Decrease k to find the k-th node from the beginning
+            k--;
+
+            // When k becomes 0, we have reached the k-th node
+            if (k == 0) {
+
+                // Store the k-th node from the beginning
+                first = temp;
+
+                // Initialize second pointer at head
+                // It will reach the k-th node from the end
+                second = head;
+            }
+
+            // Move temp to the next node
+            temp = temp->next;
+        }
+
+        // Swap the values of the two nodes
+        swap(first->val, second->val);
+
+        // Return the modified linked list
+        return head;
+    }
+};
+
+/*class Solution {
+public:
+    ListNode* swapNodes(ListNode* head, int k) {
+        ListNode* temp = head;
+        int size = 0;
+
+        while (temp != nullptr) {
+            size++;
+            temp = temp->next;
+        }
+
+        ListNode* temp1 = head;
+        ListNode* temp2 = head;
+
+        int first = k - 1; // 1-indexed
+        int second = size - k;
+
+        while (first--) {
+            temp1 = temp1->next;
+        }
+
+        while (second--) {
+            temp2 = temp2->next;
+        }
+
+        swap(temp1->val, temp2->val);
+
+        return head;
+    }
+};
+*/
