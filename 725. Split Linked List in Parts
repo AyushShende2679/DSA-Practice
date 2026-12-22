@@ -1,0 +1,92 @@
+/* Logic:
+
+1. First, traverse the linked list and count the total number of nodes n.
+
+2. Calculate how many nodes each part should contain:
+
+- size = n / k → Minimum nodes in each part.
+- extra = n % k → Number of initial parts that get one extra node.
+
+3. Create a vector ans of size k, initialized with nullptr.
+
+4. Start traversing the linked list from head.
+
+5. Run a loop from i = 0 to k - 1:
+
+- Store the current node in ans[i] as the starting node of that part.
+- Calculate the current part size using size + (i < extra ? 1 : 0).
+- Move the current pointer to the last node of that part.
+- Save the next node in a temporary pointer nextPart.
+- Set curr->next = nullptr to disconnect the current part.
+- Move curr to nextPart to process the next part.
+
+6. If the linked list finishes before all k parts are filled, the remaining entries stay nullptr.
+
+7. Finally, return the answer vector.
+
+Key concept: Divide using quotient and remainder,
+then split the linked list by saving the next node before disconnecting the current part.
+
+Time Complexity: O(n + k)
+Space Complexity: O(k) for the output vector.
+*/
+
+
+class Solution {
+public:
+    vector<ListNode*> splitListToParts(ListNode* head, int k) {
+
+        // Step 1: Count the total number of nodes
+        int n = 0;
+        ListNode* curr = head;
+
+        while (curr != nullptr) {
+            n++;
+            curr = curr->next;
+        }
+
+        // Step 2: Calculate the size of each part
+        int size = n / k;  // Minimum nodes in each part
+        int extra = n % k; // Extra nodes to distribute
+
+        // Step 3: Create an answer vector of size k
+        // Initially, all parts contain nullptr
+        vector<ListNode*> ans(k, nullptr);
+
+        // Reset curr to the beginning of the linked list
+        curr = head;
+
+        // Step 4: Divide the linked list into k parts
+        for (int i = 0; i < k; i++) {
+
+            // Store the starting node of the current part
+            ans[i] = curr;
+
+            // First 'extra' parts get one additional node
+            int currentSize = size + (i < extra ? 1 : 0);
+
+            // Move curr to the last node of the current part
+            // We move currentSize - 1 times because curr
+            // is already pointing to the first node
+            for (int j = 1; j < currentSize; j++) {
+                curr = curr->next;
+            }
+
+            // Step 5: Disconnect the current part
+            if (curr != nullptr) {
+
+                // Save the starting node of the next part
+                ListNode* nextPart = curr->next;
+
+                // Break the connection between current and next part
+                curr->next = nullptr;
+
+                // Move curr to the next part
+                curr = nextPart;
+            }
+        }
+
+        // Step 6: Return all k parts
+        return ans;
+    }
+};
