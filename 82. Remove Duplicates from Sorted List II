@@ -1,0 +1,65 @@
+/* Logic:
+
+1. Create a dummy node and connect it to the head. This helps handle duplicate nodes at the beginning of the linked list.
+2. Initialize two pointers:
+   - prev points to the dummy node (last confirmed unique node).
+   - curr points to the head (used to traverse the list).
+3. Traverse the linked list using curr.
+4. Check whether the current node and its next node have the same value.
+   - If they are equal, duplicates are present.
+   - Move curr forward until the last occurrence of that duplicate value is reached.
+5. Connect prev->next to curr->next to remove all occurrences of the duplicate value.
+6. If the current node is not a duplicate, move prev forward because it is a unique node.
+7. Move curr forward and repeat until the end of the linked list.
+8. Finally, return dummy->next as the updated linked list.
+
+Complexity:
+
+- Time: O(n)
+- Space: O(1)
+
+Key idea: prev moves only for unique nodes, whereas curr skips entire duplicate groups.
+*/
+
+class Solution {
+public:
+    ListNode* deleteDuplicates(ListNode* head) {
+
+        // Create a dummy node to handle duplicates at the head
+        ListNode* dummy = new ListNode(0);
+        dummy->next = head;
+
+        // prev points to the last confirmed unique node
+        ListNode* prev = dummy;
+
+        // curr is used to traverse the linked list
+        ListNode* curr = head;
+
+        while (curr != NULL) {
+
+            // Check if the current node has a duplicate
+            if (curr->next != NULL && curr->val == curr->next->val) {
+
+                // Skip all nodes having the same value
+                while (curr->next != NULL && curr->val == curr->next->val) {
+                    curr = curr->next;
+                }
+
+                // Remove all duplicate nodes by connecting
+                // prev to the node after the duplicate group
+                prev->next = curr->next;
+
+            } else {
+
+                // Current node is unique, so move prev forward
+                prev = prev->next;
+            }
+
+            // Move curr to the next node
+            curr = curr->next;
+        }
+
+        // Return the updated linked list (excluding dummy)
+        return dummy->next;
+    }
+};
