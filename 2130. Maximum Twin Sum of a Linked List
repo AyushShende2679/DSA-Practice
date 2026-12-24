@@ -1,0 +1,100 @@
+/* Logic:
+
+1. Find the middle: Use slow and fast pointers. Move slow one step and fast two steps until fast reaches the end. 
+Now slow points to the beginning of the second half.
+
+2. Reverse the second half: Use three pointers (prev, mid, and next) to reverse the second half of the linked list.
+After reversal, prev points to the head of the reversed second half.
+
+3. Calculate twin sums: Take curr = head and traverse both halves simultaneously. Add curr->val + prev->val to calculate each twin sum.
+
+4. Update maximum: Use maxSum = max(maxSum, curr->val + prev->val) to keep track of the maximum twin sum.
+
+5. Return the answer: Return maxSum.
+
+Complexity:
+- Time Complexity: O(n)
+- Space Complexity: O(1)
+
+*/
+
+class Solution {
+public:
+    int pairSum(ListNode* head) {
+
+        // Step 1: Find the middle of the linked list
+        ListNode* slow = head;
+        ListNode* fast = head;
+
+        // Slow moves 1 step, fast moves 2 steps
+        while (fast != NULL && fast->next != NULL) {
+            slow = slow->next;
+            fast = fast->next->next;
+        }
+
+        // slow points to the beginning of the second half
+        ListNode* mid = slow;
+
+        // Step 2: Reverse the second half of the linked list
+        ListNode* prev = NULL;
+        ListNode* next = NULL;
+
+        while (mid != NULL) {
+
+            // Store the next node before reversing the link
+            next = mid->next;
+
+            // Reverse the current node's link
+            mid->next = prev;
+
+            // Move prev and mid one step forward
+            prev = mid;
+            mid = next;
+        }
+
+        // prev now points to the head of the reversed second half
+
+        // Step 3: Calculate the twin sums
+        ListNode* curr = head;
+        int maxSum = 0;
+
+        // Traverse both halves simultaneously
+        while (prev != NULL) {
+
+            // Calculate current twin sum and update maximum
+            maxSum = max(maxSum, curr->val + prev->val);
+
+            // Move both pointers forward
+            curr = curr->next;
+            prev = prev->next;
+        }
+
+        // Step 4: Return the maximum twin sum
+        return maxSum;
+    }
+};
+
+/*
+class Solution {
+public:
+    int pairSum(ListNode* head) {
+        vector<int> arr;
+
+        while (head != NULL) {
+            arr.push_back(head->val);
+            head = head->next;
+        }
+        int n = arr.size();
+        int i = 0, j = n - 1;
+        int sum = 0, maxSum = 0;
+
+        while (i < j) {
+            sum = arr[i] + arr[j];
+            maxSum = max(maxSum, sum);
+            i++;
+            j--;
+        }
+        return maxSum;
+    }
+};
+*/
