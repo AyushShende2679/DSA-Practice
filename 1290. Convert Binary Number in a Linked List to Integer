@@ -1,0 +1,94 @@
+/*Logic:
+
+1. Initialize ans = 0 and n = 0.
+2. Traverse the linked list once to count the total number of nodes.
+3. Reset the pointer to the head of the linked list.
+4. Initialize idx = n - 1 because the leftmost binary digit has the highest power of 2.
+5. Traverse the linked list again:
+   - Multiply the current node's value by 2^{idx}.
+   - Add the result to ans.
+   - Decrease idx by 1.
+   - Move to the next node.
+6. Return ans as the decimal value.
+*/
+class Solution {
+public:
+    int getDecimalValue(ListNode* head) {
+
+        // Temporary pointer to traverse the linked list
+        ListNode* curr = head;
+
+        // Initialize decimal answer and count of nodes
+        int ans = 0;
+        int n = 0;
+
+        // Count the total number of nodes
+        while (curr != NULL) {
+            n++;
+            curr = curr->next;
+        }
+
+        // Reset pointer to the head
+        curr = head;
+
+        // Start with the highest power of 2
+        int idx = n - 1;
+
+        // Convert binary linked list into decimal
+        while (curr != NULL) {
+
+            // Multiply current bit by its corresponding power of 2
+            ans += (curr->val * pow(2, idx));
+
+            // Decrease power for the next bit
+            idx--;
+
+            // Move to the next node
+            curr = curr->next;
+        }
+
+        // Return decimal value
+        return ans;
+    }
+};
+
+/*class Solution {
+public:
+    int getDecimalValue(ListNode* head) {
+
+        // Create a vector to store the binary values
+        vector<int> vec;
+
+        // Create a temporary pointer to traverse the linked list
+        ListNode* curr = head;
+
+        // Traverse the linked list until the end
+        while (curr != NULL) {
+
+            // Store the current node's value in the vector
+            vec.push_back(curr->val);
+
+            // Move to the next node
+            curr = curr->next;
+        }
+
+        // Get the total number of elements in the vector
+        int n = vec.size();
+
+        // Initialize the decimal answer to 0
+        int ans = 0;
+
+        // Traverse the vector to convert binary into decimal
+        for (int i = 0; i < n; i++) {
+
+            // Multiply each binary digit by its corresponding power of 2
+            // Leftmost bit has the highest power (n-1)
+            // Rightmost bit has the lowest power (0)
+            ans += (vec[i] * pow(2, n - 1 - i));
+        }
+
+        // Return the final decimal value
+        return ans;
+    }
+};
+*/
