@@ -1,0 +1,53 @@
+/* Logic:
+
+1. Store all elements of nums in an unordered_set for fast searching.
+2. Traverse the linked list from beginning to end.
+3. Check whether the current node's value exists in the set.
+4. If the current node is present in the set but the previous node is not present, 
+   increment count because a new connected component starts.
+5. Update prev = curr to track the current node for the next iteration.
+6. Move to the next node.
+7. Finally, return count.
+
+Key condition:
+  if (curr && !prev)
+      count++;
+
+This ensures that we count only the starting node of each connected component, not every matching node.
+
+*/
+
+class Solution {
+public:
+    int numComponents(ListNode* head, vector<int>& nums) {
+
+        // Store nums elements in unordered_set for fast searching
+        unordered_set<int> st(nums.begin(), nums.end());
+
+        int count = 0;
+
+        // Initially, previous node is not part of nums
+        bool prev = false;
+
+        while (head != NULL) {
+
+            // Check whether current node exists in nums
+            bool curr = st.count(head->val);
+
+            // If current node is present but previous node is not,
+            // a new connected component starts
+            if (curr && !prev) {
+                count++;
+            }
+
+            // Update previous with current node's status
+            prev = curr;
+
+            // Move to the next node
+            head = head->next;
+        }
+
+        // Return total number of connected components
+        return count;
+    }
+};
