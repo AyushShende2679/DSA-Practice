@@ -1,0 +1,55 @@
+/* Logic:
+
+Approach: Fixed Size Sliding Window
+
+1. Initialize sum = 0 and count = 0.
+2. Traverse the array using a for loop.
+3. Add the current element to the window sum.
+4. Check whether the current window has reached size K using i >= k - 1.
+5. If the window size is K, check whether its average is greater than or equal to the threshold.
+6. Instead of calculating the average, compare sum >= threshold * k to avoid division.
+7. If the condition is satisfied, increment count.
+8. Remove the leftmost element of the current window using sum -= arr[i - k + 1].
+9. Continue until the array ends.
+10. Return count.
+
+Key observation
+
+- We use a fixed-size window because every subarray must contain exactly K elements.
+- Instead of recalculating the sum for every subarray, we maintain the previous window sum.
+- Each time, we add one new element and remove one old element.
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+*/
+
+class Solution {
+public:
+    int numOfSubarrays(vector<int>& arr, int k, int threshold) {
+        int n = arr.size();
+        int sum = 0, count = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            // Step 1: Add the current element to the window
+            sum += arr[i];
+
+            // Step 2: Check if the window has reached size K
+            if (i >= k - 1) {
+
+                // Step 3: Check whether the average is >= threshold
+            // Instead of calculating average, compare sum with threshold * k
+                //  OR  avg = sum /k;
+                if (sum >= threshold * k)
+                    count++;
+
+                // Step 4: Remove the leftmost element
+                // This prepares the window for the next iteration
+                sum -= arr[i - k + 1];
+            }
+        }
+
+        // Step 5: Return the total number of valid subarrays
+        return count;
+    }
+};
