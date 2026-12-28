@@ -1,0 +1,93 @@
+/* Logic:
+
+1. First, find the size of the array n and create a result array filled with zeros.
+
+2. If k == 0, return the result array because every element should be zero.
+
+3. If k > 0, take the next k elements:
+
+- Set i = 1 and j = k.
+
+4. If k < 0, take the previous abs(k) elements:
+
+- Set i = n + k and j = n - 1.
+
+5. Calculate the sum of the initial window from index i to j.
+
+6. Run a loop from 0 to n-1:
+
+- Store the current window sum in res[x].
+- Remove the outgoing element from the sum.
+- Move i forward.
+- Add the incoming element using circular indexing.
+- Move j forward.
+
+7. Finally, return the result array.
+
+Main concept
+
+We use the Sliding Window technique.
+
+Instead of calculating the sum again for every index, we:
+
+- Remove one old element.
+- Add one new element.
+- Update the sum.
+
+Time Complexity: O(n)
+Space Complexity: O(n)
+*/
+
+
+class Solution {
+public:
+    vector<int> decrypt(vector<int>& code, int k) {
+
+        int n = code.size();
+
+        // Create result array filled with 0
+        vector<int> res(n, 0);
+
+        // If k == 0, return all zeros
+        if (k == 0)
+            return res;
+
+        int i, j;
+
+        // Find the starting and ending index of the window
+        if (k > 0) {
+            // Take next k elements
+            i = 1;
+            j = k;
+        } else {
+            // Take previous abs(k) elements
+            i = n + k;
+            j = n - 1;
+        }
+
+        int sum = 0;
+
+        // Calculate the sum of the initial window
+        for (int p = i; p <= j; p++) {
+            sum += code[p];
+        }
+
+        // Slide the window for every index
+        for (int x = 0; x < n; x++) {
+
+            // Store current window sum in result
+            res[x] = sum;
+
+            // Remove the element going out of the window
+            sum -= code[i % n];
+            i++;
+
+            // Add the next element entering the window
+            sum += code[(j + 1) % n];
+            j++;
+        }
+
+        // Return the decrypted array
+        return res;
+    }
+};
