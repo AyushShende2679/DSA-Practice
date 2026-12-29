@@ -1,0 +1,66 @@
+/* Logic:
+
+1. First, convert the given integer num into a string using to_string(num) so that we can easily access its digits.
+
+2. Initialize a variable key = 0 to keep track of the number of valid substrings.
+
+3. Run a loop from index 0 to s.size() - k because we need to extract all possible substrings of length k.
+
+4. Use substr(i, k) to extract a substring of length k, starting from index i.
+
+5. Convert the extracted substring into an integer using stoi().
+
+6. Check two conditions:
+
+- The extracted integer should not be zero because division by zero is invalid.
+- The original number num should be completely divisible by the extracted integer (num % integer == 0).
+
+7. If both conditions are satisfied, increment key.
+
+8. Finally, return key, which represents the total number of valid divisor substrings.
+
+Example
+
+Input: num = 240, k = 2
+
+Substring | Integer | Condition | Count
+24 | 24 | 240 % 24 == 0 | 1
+40 | 40 | 240 % 40 == 0 | 2
+
+Output: 2
+
+Complexity Analysis
+
+- Time Complexity: O(n * k)
+- Space Complexity: O(n+k)
+
+where n is the number of digits in num and k is the substring length.
+*/
+
+class Solution {
+public:
+    int divisorSubstrings(int num, int k) {
+        // Convert the number into a string
+        string s = to_string(num);
+
+        int key = 0;
+
+        // Traverse all possible substrings of length k
+        for (int i = 0; i <= s.size() - k; i++) {
+
+            // Extract a substring of length k starting at index i
+            string sub = s.substr(i, k);
+
+            // Convert the substring into an integer
+            int integer = stoi(sub);
+
+            // Check if substring is non-zero and divides num completely
+            if (integer != 0 && num % integer == 0) {
+                key++;
+            }
+        }
+
+        // Return the total count of valid substrings
+        return key;
+    }
+};
