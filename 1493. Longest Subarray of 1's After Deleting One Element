@@ -1,0 +1,73 @@
+/* Logic :
+
+1. Initialize two pointers i and j to maintain a sliding window.
+2. Maintain last_zero_idx to store the index of the most recently encountered zero. Initially, set it to -1.
+3. Traverse the array using pointer j.
+4. If nums[j] == 0, move i to last_zero_idx + 1 to ensure the window contains at most one zero.
+5. Update last_zero_idx with the current zero's index.
+6. Calculate the maximum length using j - i because we must delete exactly one element from the window.
+7. Update maxCount whenever a larger valid subarray is found.
+8. Increment j and continue until the entire array is traversed.
+9. Return maxCount.
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+*/
+
+class Solution {
+public:
+    int longestSubarray(vector<int>& nums) {
+        int n = nums.size();
+
+        int i = 0, j = 0;
+        int maxCount = 0;
+
+        // Stores the index of the most recently encountered zero
+        int last_zero_idx = -1;
+
+        // Traverse the array using the sliding window
+        while (j < n) {
+
+            // If current element is zero, shrink the window
+            // by moving i just after the previous zero
+            if (nums[j] == 0) {
+                i = last_zero_idx + 1;
+
+                // Update the index of the current zero
+                last_zero_idx = j;
+            }
+
+            // Calculate the length after deleting exactly one element
+            // (the zero, if present, or any one element otherwise)
+            maxCount = max(maxCount, j - i);
+
+            // Expand the window
+            j++;
+        }
+
+        // Return the maximum length of consecutive ones after deletion
+        return maxCount;
+    }
+};
+
+/* class Solution {
+public:
+    int longestSubarray(vector<int>& nums) {
+        int n = nums.size();
+        int j = 0;
+        int maxCount = 0, zeroCount = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (nums[i] == 0)
+                zeroCount++;
+            while (zeroCount > 1) {
+                if (nums[j] == 0)
+                    zeroCount--;
+                j++;
+            }
+            maxCount = max(maxCount, i - j);
+        }
+        return maxCount;
+    }
+};
+*/
