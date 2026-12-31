@@ -1,0 +1,74 @@
+/* Logic:
+
+1. Initialize actualSum to store the number of customers who are already satisfied (grumpy[i] == 0).
+
+2. Initialize happySum to store additional customers who can become satisfied when the technique is applied (grumpy[i] == 1).
+
+3. Traverse the array using the r pointer:
+
+- If grumpy[r] == 0, add customers[r] to actualSum.
+- Otherwise, add customers[r] to happySum.
+
+4. When the window size becomes equal to minutes:
+
+- Update maxCount with the maximum value of happySum.
+- Remove the leftmost element's contribution from happySum.
+- Move the l pointer forward to slide the window.
+
+5. Continue sliding the window until the entire array is traversed.
+
+6. Return actualSum + maxCount, which gives the maximum number of satisfied customers.
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+*/
+
+class Solution {
+public:
+    int maxSatisfied(vector<int>& customers, vector<int>& grumpy, int minutes) {
+        int n = customers.size();
+
+        int maxCount = 0; // Maximum additional satisfied customers
+        int l = 0, r = 0; // Sliding window pointers
+
+        int happySum = 0;  // Customers we can satisfy using the technique
+        int actualSum = 0; // Customers already satisfied normally
+
+        while (r < n) {
+
+            // Count customers who are already satisfied
+            // If owner is grumpy, count them as potential additional customers
+            if (grumpy[r] == 0)
+                actualSum += customers[r];
+            else
+                happySum += customers[r];
+            //  OR
+            // actualSum += (customers[r] * (1 - grumpy[r]));
+            // happySum += (customers[r] * grumpy[r]);
+
+            // When window size becomes equal to 'minutes'
+            if (r - l + 1 == minutes) {
+
+                // Update maximum additional satisfied customers
+                maxCount = max(maxCount, happySum);
+
+                // Remove the leftmost element's contribution
+                // because it will leave the current window
+
+                if (grumpy[l] == 1)
+                    happySum -= (customers[l]);
+                // OR
+                // happySum -= (customers[l] * grumpy[l]);
+
+                // Shrink window from the left
+                l++;
+            }
+
+            // Expand window towards the right
+            r++;
+        }
+
+        // Total = Already satisfied + Maximum additional satisfied
+        return actualSum + maxCount;
+    }
+};
