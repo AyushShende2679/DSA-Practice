@@ -1,0 +1,126 @@
+/* Logic:
+1. Create a frequency map (wordCount) to store how many times each word is required.
+
+2. Try every possible starting alignment from index 0 to wordLen - 1.
+
+3. Initialize a sliding window with left pointer, count, and an empty frequency map (seen).
+
+4. Move the right pointer one word at a time and extract the current word.
+
+5. If the extracted word is not present in wordCount:
+
+- Clear the seen map.
+- Reset count to 0.
+- Move left pointer after the invalid word.
+
+6. If the extracted word is valid:
+
+- Increase its frequency in seen.
+- Increase count by 1.
+
+7. If the current word appears more times than required:
+
+- Remove words from the left until its frequency becomes valid.
+- Decrease count for every removed word.
+- Move left pointer forward.
+
+8. If count equals the total number of words, all required words are present. Add left to the answer.
+
+9. Return the answer containing all valid starting indices.
+*/
+
+class Solution {
+public:
+    vector<int> findSubstring(string s, vector<string>& words) {
+
+        vector<int> ans;
+
+        if (words.empty() || s.empty())
+            return ans;
+
+        int n = s.size();
+
+        int wordLen = words[0].size(); // Length of each word
+        int totalWords = words.size(); // Total number of words
+
+        // Total length of the required concatenated substring
+        int windowSize = wordLen * totalWords;
+
+        if (n < windowSize)
+            return ans;
+
+        // Store the required frequency of every word
+        unordered_map<string, int> wordCount;
+
+        for (string word : words) {
+            wordCount[word]++;
+        }
+
+        // Try every possible alignment of word-length chunks
+        for (int i = 0; i < wordLen; i++) {
+
+            int left = i;  // Starting position of current window
+            int count = 0; // Number of valid words in current window
+
+            // Stores frequency of words in current window
+            unordered_map<string, int> seen;
+
+            // Move right pointer in steps of wordLen
+            for (int right = i; right + wordLen <= n; right += wordLen) {
+
+                // Extract one word of length wordLen
+                string word = s.substr(right, wordLen);
+
+                // CASE 1: Word exists in the required word list
+                if (wordCount.find(word) != wordCount.end()) {
+
+                    // Add this word to current window frequency
+                    seen[word]++;
+
+                    // Increase number of words in current window
+                    count++;
+
+                    // If this word occurs more times than required,
+                    // shrink the window from the left
+                    while (seen[word] > wordCount[word]) {
+
+                        // Get the leftmost word
+                        string leftWord = s.substr(left, wordLen);
+
+                        // Remove its occurrence from current window
+                        seen[leftWord]--;
+
+                        // One word removed from the window
+                        count--;
+
+                        // Move left pointer forward by one word
+                        left += wordLen;
+                    }
+
+                    // If all required words are present,
+                    // we found a valid concatenated substring
+                    if (count == totalWords) {
+
+                        // Store starting index
+                        ans.push_back(left);
+                    }
+                }
+
+                // CASE 2: Word does not exist in required word list
+                else {
+
+                    // Current window is invalid, so reset it
+                    seen.clear();
+
+                    // No valid words currently in window
+                    count = 0;
+
+                    // Start a new window after the invalid word
+                    left = right + wordLen;
+                }
+            }
+        }
+
+        return ans;
+    }
+};
